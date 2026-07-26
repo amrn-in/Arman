@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Hell, Yeah! — Body Metrics</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="image/logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="app-header" id="app-header"></header>
+  <div id="nav-host"></div>
+
+  <div class="section">
+    <div class="section-title">Body Metrics</div>
+    <div class="section-subtitle">Latest readings &amp; trend</div>
+  </div>
+
+  <div class="section section-flush" id="latest-metrics"></div>
+
+  <div class="section">
+    <div class="section-title section-title-sm">Weight Trend</div>
+    <div class="card"><div class="chart-box"><canvas id="weight-chart"></canvas></div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title section-title-sm">History</div>
+    <div class="card" id="metrics-history"></div>
+  </div>
+
+  <button class="fab" id="fab-add" aria-label="Add metrics"></button>
+
+  <div id="tab-host"></div>
+</div>
+
+<!-- Add Metrics Modal -->
+<div class="modal-overlay" id="metrics-modal">
+  <div id="metrics-modal-overlay-bg" class="modal-overlay-bg"></div>
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="flex items-center justify-between">
+      <div class="modal-title">Log Body Metrics</div>
+      <button class="icon-btn" id="metrics-modal-close"></button>
+    </div>
+    <div class="field">
+      <label for="metrics-date">Date</label>
+      <input type="date" id="metrics-date">
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="m-weight">Weight (kg)</label><input type="number" step="0.1" id="m-weight"></div>
+      <div class="field"><label for="m-bodyFat">Body Fat %</label><input type="number" step="0.1" id="m-bodyFat"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="m-chest">Chest (cm)</label><input type="number" step="0.1" id="m-chest"></div>
+      <div class="field"><label for="m-waist">Waist (cm)</label><input type="number" step="0.1" id="m-waist"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="m-shoulders">Shoulders (cm)</label><input type="number" step="0.1" id="m-shoulders"></div>
+      <div class="field"><label for="m-arms">Arms (cm)</label><input type="number" step="0.1" id="m-arms"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="m-thighs">Thighs (cm)</label><input type="number" step="0.1" id="m-thighs"></div>
+      <div class="field"><label for="m-neck">Neck (cm)</label><input type="number" step="0.1" id="m-neck"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="metrics-save-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/metrics.js"></script>
+</body>
+</html>

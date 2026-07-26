@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Hell, Yeah! — Dashboard</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="image/logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="app-header" id="app-header"></header>
+  <div id="nav-host"></div>
+
+  <div class="section">
+    <div class="section-title">Dashboard</div>
+    <div class="section-subtitle">Your day at a glance</div>
+  </div>
+
+  <div class="section section-flush">
+    <div class="grid-2">
+      <div class="card stat-card" id="card-checklist"></div>
+      <div class="card stat-card" id="card-goals"></div>
+      <div class="card stat-card cursor-pointer" id="card-water"></div>
+      <div class="card stat-card cursor-pointer" id="card-steps"></div>
+      <div class="card stat-card" id="card-weight"></div>
+      <div class="card stat-card" id="card-inventory"></div>
+    </div>
+  </div>
+
+  <div id="tab-host"></div>
+</div>
+
+<!-- Quick Water Log Modal -->
+<div class="modal-overlay" id="water-modal">
+  <div id="water-modal-overlay-bg" class="modal-overlay-bg"></div>
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="flex items-center justify-between">
+      <div class="modal-title">Log Water Intake</div>
+      <button class="icon-btn" id="water-modal-close"></button>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="w-litres">Litres today</label>
+        <input type="number" id="w-litres" step="0.1" min="0" placeholder="2.5">
+      </div>
+      <div class="field">
+        <label for="w-goal">Daily goal (L)</label>
+        <input type="number" id="w-goal" step="0.1" min="0" placeholder="3">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="water-save-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="steps-modal">
+  <div id="steps-modal-overlay-bg" class="modal-overlay-bg"></div>
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="flex items-center justify-between">
+      <div class="modal-title">Log Daily Steps</div>
+      <button class="icon-btn" id="steps-modal-close"></button>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="steps-count">Steps today</label>
+        <input type="number" id="steps-count" step="1" min="0" placeholder="8500">
+      </div>
+      <div class="field">
+        <label for="steps-goal">Daily goal</label>
+        <input type="number" id="steps-goal" step="1" min="1" placeholder="10000">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="steps-save-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

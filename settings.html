@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Hell, Yeah! — Settings</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="image/logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="app-header" id="app-header"></header>
+  <div id="nav-host"></div>
+
+  <div class="section">
+    <div class="section-title">Settings</div>
+  </div>
+
+  <div class="section section-flush">
+    <div class="card">
+      <div class="row">
+        <div class="row-title">Dark Mode</div>
+        <label class="switch">
+          <input type="checkbox" id="theme-switch">
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="row">
+        <div>
+          <div class="row-title">Default Water Goal (L)</div>
+          <div class="row-sub">Used when logging a new day</div>
+        </div>
+        <input type="number" id="water-goal-input" step="0.1" class="water-goal-input">
+      </div>
+    </div>
+
+    <div class="card mt-14">
+      <div class="row-title mb-10">Data Export &amp; Import</div>
+      <div class="row-sub mb-14">Back up everything to a JSON file, or restore from one.</div>
+      <div class="flex gap-10">
+        <button class="btn btn-secondary flex-1" id="export-btn"><span id="export-icon"></span>Export</button>
+        <label class="btn btn-secondary flex-1 cursor-pointer">
+          <span id="import-icon"></span>Import
+          <input type="file" id="import-input" accept="application/json" class="hidden-file-input">
+        </label>
+      </div>
+    </div>
+
+    <div class="card mt-14">
+      <div class="row-title mb-6">Google Sheets Sync</div>
+      <div class="row-sub mb-14">Optional: deploy the included js/google-apps-script.js in a Google Sheet, then paste its Web App URL here.</div>
+      <div class="field">
+        <label for="sheets-url-input">Web App URL</label>
+        <input type="url" id="sheets-url-input" placeholder="https://script.google.com/macros/s/…/exec">
+      </div>
+      <div class="flex gap-10">
+        <button class="btn btn-secondary flex-1" id="sheets-save-btn">Save URL</button>
+        <button class="btn btn-primary flex-1" id="sheets-sync-now-btn">Sync Now</button>
+      </div>
+    </div>
+
+    <div class="card mt-14">
+      <div class="row-title mb-6 text-red">Reset Data</div>
+      <div class="row-sub mb-14">Permanently deletes all checklist, workout, metrics, goal, water, step, and inventory data from this device.</div>
+      <button class="btn btn-danger btn-block" id="reset-btn">Reset All Data</button>
+    </div>
+
+    <div class="card mt-14">
+      <div class="row-title mb-6">About</div>
+      <div class="row-sub">Hell, Yeah! v1.0 — an offline-first fitness &amp; habit tracker. Built with HTML, CSS and vanilla JavaScript. All data stays on your device unless you enable Google Sheets sync.</div>
+    </div>
+  </div>
+
+  <div id="tab-host"></div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Hell, Yeah! — Today</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="image/logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hell, Yeah!">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="app-header" id="app-header"></header>
+  <div id="nav-host"></div>
+
+  <div class="checklist-hero">
+    <div>
+      <div class="hero-date" id="hero-date">—</div>
+      <div class="hero-heading" id="completion-text">Loading…</div>
+    </div>
+    <div id="ring-host"></div>
+  </div>
+
+  <ul class="task-list" id="task-list"></ul>
+
+  <button class="fab" id="fab-add" aria-label="Add task"></button>
+
+  <div id="tab-host"></div>
+</div>
+
+<!-- Add / Edit Task Modal -->
+<div class="modal-overlay" id="task-modal">
+  <div id="task-modal-overlay-bg" class="modal-overlay-bg"></div>
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="flex items-center justify-between">
+      <div class="modal-title" id="task-modal-title">New Task</div>
+      <button class="icon-btn" id="task-modal-close"></button>
+    </div>
+    <div class="field">
+      <label for="task-name-input">Task name</label>
+      <input type="text" id="task-name-input" placeholder="e.g. Drink Water" maxlength="60">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="task-save-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/checklist.js"></script>
+</body>
+</html>

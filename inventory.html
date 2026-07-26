@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Hell, Yeah! — Inventory Reminder</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="image/logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="app-header" id="app-header"></header>
+  <div id="nav-host"></div>
+
+  <div class="section">
+    <div class="section-title">Inventory Reminder</div>
+    <div class="section-subtitle">Stock levels, not deduction tracking</div>
+  </div>
+
+  <div class="section section-flush" id="inventory-list"></div>
+
+  <button class="fab" id="fab-add" aria-label="Add item"></button>
+
+  <div id="tab-host"></div>
+</div>
+
+<!-- Add / Edit Item Modal -->
+<div class="modal-overlay" id="item-modal">
+  <div id="item-modal-overlay-bg" class="modal-overlay-bg"></div>
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="flex items-center justify-between">
+      <div class="modal-title" id="item-modal-title">New Item</div>
+      <button class="icon-btn" id="item-modal-close"></button>
+    </div>
+    <div class="field">
+      <label for="i-name">Item name</label>
+      <input type="text" id="i-name" placeholder="e.g. Whey Protein">
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="i-qty">Current quantity</label><input type="number" step="0.1" id="i-qty"></div>
+      <div class="field"><label for="i-unit">Unit</label><input type="text" id="i-unit" placeholder="pcs / kg / L"></div>
+    </div>
+    <div class="field">
+      <label for="i-threshold">Warning threshold</label>
+      <input type="number" step="0.1" id="i-threshold">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="item-save-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>

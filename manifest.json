@@ -1,0 +1,14 @@
+{
+  "name": "Hell, Yeah! — Fitness & Habit Tracker",
+  "short_name": "Hell, Yeah!",
+  "description": "Track daily tasks, workouts, body metrics, water, goals and inventory — all in one clean app.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "image/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
